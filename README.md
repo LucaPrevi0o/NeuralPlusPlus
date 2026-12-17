@@ -123,9 +123,16 @@ int main() {
 ```
 
 ## Requisiti
-- C++11 o superiore
+- C++20 o superiore
 - Librerie esterne:
     - [`tensor.h`](#tensorh-libreria-esterna)
+
+## Test
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
 
 ## Autori
 - @[LucaPrevi0o](http://github.com/LucaPrevi0o) - Luca Previati
