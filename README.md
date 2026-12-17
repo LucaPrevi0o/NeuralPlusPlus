@@ -134,6 +134,20 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+For AddressSanitizer and UndefinedBehaviorSanitizer checks with GCC or Clang:
+```sh
+cmake -S . -B build-sanitize -DTENSOR_ENABLE_SANITIZERS=ON
+cmake --build build-sanitize
+ctest --test-dir build-sanitize --output-on-failure
+```
+
+The optional Catch2 performance baseline is intended for Release builds. Compare results on the same machine and compiler; timings are not portable:
+```sh
+cmake -S . -B build-bench -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DTENSOR_BUILD_BENCHMARKS=ON
+cmake --build build-bench
+./build-bench/tensor_benchmarks
+```
+
 ## Autori
 - @[LucaPrevi0o](http://github.com/LucaPrevi0o) - Luca Previati
 
